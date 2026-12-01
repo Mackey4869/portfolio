@@ -2,11 +2,23 @@ import { ArrowUpRight, BookOpen, CheckCircle2, GraduationCap, Users } from "luci
 import { SectionHeading } from "@/components/section-heading"
 import type { PortfolioContent } from "@/data/portfolio"
 
+function QualificationDetail({ detail }: { detail: string }) {
+  const separator = detail.includes("／") ? "／" : detail.includes(" / ") ? " / " : null
+  if (!separator) return <p>{detail}</p>
+
+  const parts = detail.split(separator)
+  return <p className="qualification-detail-split">{parts.map((part, index) => (
+    <span className="qualification-detail-part" key={`${part}-${index}`}>
+      {part}{index < parts.length - 1 ? separator : ""}
+    </span>
+  ))}</p>
+}
+
 export function QualificationsSection({ content }: { content: PortfolioContent }) {
   const section = content.qualifications
   return <section id="qualifications" className="content-section observed-section"><SectionHeading kicker={section.kicker} title={section.title} /><div className="qualification-grid">
-    <div><h3><CheckCircle2 aria-hidden="true" />{section.achieved}</h3>{section.items.filter((item) => item.type === "achieved").map((item) => <article key={item.title}><strong>{item.title}</strong><p>{item.detail}</p></article>)}</div>
-    <div><h3><BookOpen aria-hidden="true" />{section.learning}</h3>{section.items.filter((item) => item.type === "learning").map((item) => <article key={item.title}><strong>{item.title}</strong><p>{item.detail}</p></article>)}</div>
+    <div><h3><CheckCircle2 aria-hidden="true" />{section.achieved}</h3>{section.items.filter((item) => item.type === "achieved").map((item) => <article key={item.title}><strong>{item.title}</strong><QualificationDetail detail={item.detail} /></article>)}</div>
+    <div><h3><BookOpen aria-hidden="true" />{section.learning}</h3>{section.items.filter((item) => item.type === "learning").map((item) => <article key={item.title}><strong>{item.title}</strong><QualificationDetail detail={item.detail} /></article>)}</div>
   </div></section>
 }
 
