@@ -50,7 +50,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     experience: {
       kicker: "01", title: "Webサービスの開発と改善",
-      company: "NITI Technology", role: "ソフトウェアエンジニア", period: "継続中", service: "ブレストAIアカデミー",
+      company: "NITI Technology", role: "ソフトウェアエンジニア", period: "2025年7月〜現在", service: "ブレストAIアカデミー",
       serviceDescription: "学習塾向けAI学習Webアプリの開発・改善に携わっています。",
       outcome: "ブレストグループ全14校舎の中学3年生約400名に本番導入されています。",
       contribution: ["フロントエンドを中心とした開発・改善", "バックエンドの一部機能の実装・修正", "インフラ環境の更新・保守", "不具合の調査・修正と継続的な改善"],
@@ -76,16 +76,16 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       kicker: "04", title: "スキル", legendLabel: "経験区分",
       groups: [
         { title: "FE", items: [
-          { name: "TypeScript", level: "Professional", detail: "1年以上。Reactを用いたWeb開発とAPI連携。" }, { name: "React", level: "Professional", detail: "本番Webサービスの機能開発・改善。" }, { name: "Vite / Tailwind CSS", level: "Professional", detail: "1年以上。開発環境とUI実装で使用。" }, { name: "Next.js / Vue.js", level: "Project", detail: "個人・チーム開発で使用。" },
+          { name: "TypeScript", level: "Professional", detail: "1年以上。Reactを用いたWeb開発とAPI連携。" }, { name: "React", level: "Professional", detail: "本番Webサービスの機能開発・改善。" }, { name: "Vite / Tailwind CSS", level: "Professional", detail: "1年以上。開発環境とUI実装で使用。" },
         ] },
         { title: "BE", items: [
-          { name: "Node.js / Hono", level: "Professional", detail: "API開発、外部サービスとの連携。" }, { name: "REST API", level: "Professional", detail: "半年以上。設計・実装・デバッグを経験。" }, { name: "PostgreSQL / Drizzle", level: "Professional", detail: "本番・個人開発でのデータ管理。" }, { name: "Python / SQL", level: "Academic", detail: "研究、データ処理、授業で使用。" },
+          { name: "REST API", level: "Professional", detail: "半年以上。設計・実装・デバッグを経験。" }, { name: "PostgreSQL / Drizzle", level: "Professional", detail: "本番・個人開発でのデータ管理。" }, { name: "Python / SQL", level: "Academic", detail: "研究、データ処理、授業で使用。" },
         ] },
         { title: "AI", items: [
-          { name: "Prompt Engineering", level: "Professional", detail: "1年以上。用途に応じた応答設計と改善。" }, { name: "LLM Application", level: "Professional", detail: "OpenAI API・Gemini APIを使った機能開発。" }, { name: "RAG / Embedding", level: "Professional", detail: "検索と生成を組み合わせた機能開発。" }, { name: "Multimodal AI", level: "Professional", detail: "画像を扱うAI機能の開発。" },
+          { name: "Prompt Engineering", level: "Professional", detail: "1年以上。用途に応じた応答設計と改善。" }, { name: "LLM Application", level: "Professional", detail: "OpenAI API・Gemini APIを使った機能開発。" }, { name: "RAG / Embedding", level: "Professional", detail: "検索と生成を組み合わせた機能開発。" },
         ] },
         { title: "その他", items: [
-          { name: "AWS", level: "Professional", detail: "S3、Lambda、RDS、CloudWatchなどを利用。" }, { name: "Git / GitHub", level: "Professional", detail: "ブランチ・PRベースのチーム開発。" }, { name: "Vitest / Playwright", level: "Professional", detail: "自動テストと品質確認。" }, { name: "Docker / CI", level: "Project", detail: "環境構築と継続的インテグレーション。" },
+          { name: "AWS", level: "Professional", detail: "S3、Lambda、RDS、CloudWatchなどを利用。" }, { name: "Git / GitHub", level: "Professional", detail: "ブランチ・PRベースのチーム開発。" }, { name: "Docker / CI", level: "Project", detail: "環境構築と継続的インテグレーション。" },
         ] },
       ], engineeringTitle: "開発経験", engineering: ["REST API設計", "外部API連携", "LLM連携", "テスト・デバッグ", "アジャイル・スクラム", "本番環境の保守"],
     },
@@ -93,7 +93,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       { title: "G検定", detail: "日本ディープラーニング協会", type: "achieved" }, { title: "TOEIC L&R 760", detail: "英語での技術情報収集にも活用", type: "achieved" }, { title: "応用情報技術者試験", detail: "体系的なCS・IT知識を学習中", type: "learning" }, { title: "AtCoder Beginner Contest", detail: "アルゴリズムとデータ構造の学習を継続", type: "learning" },
     ] },
     leadership: { kicker: "06", title: "リーダーシップ・学習支援", items: [
-      { title: "写真部 部長", meta: "約100名規模", description: "イベントの企画・運営、メンバー管理、企業との調整を担当。参加しやすい活動づくりに取り組みました。", link: { label: "写真部の活動を見る（Instagram）", href: "https://www.instagram.com/sagauni_photo/" } }, { title: "学習アドバイザー", meta: "大学", description: "演習を支援し、学生からの質問に対応。相手の理解度に合わせて技術的な内容を説明しています。" },
+      { title: "写真部 部長", meta: "約100名規模", description: "イベントの企画・運営、メンバー管理、企業との調整を担当。参加しやすい活動づくりに取り組みました。", link: { label: "写真部の活動を見る（Instagram）", href: "https://www.instagram.com/sagauni_photo/" } }, { title: "学習アドバイザー", meta: "大学", description: "演習を支援し、学生からの質問に対応。テスト支援アプリの開発や、Swiftを用いたUI開発にも取り組んでいます。" },
     ] },
     contact: { kicker: "07", title: "連絡先", githubLabel: "GitHub", githubHandle: "@Mackey4869", emailLabel: "メール", email: "tomytech626@gmail.com" },
     footer: { updated: "最終更新", copyright: "Mackey Tomy. All rights reserved." },
@@ -105,7 +105,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     skillLevelLabels: { Professional: "Professional", Project: "Development", Academic: "Research / Coursework" },
     hero: { eyebrow: "PORTFOLIO / 2026", name: "Mackey Tomy", role: "Software Engineer / Computer Science Student", lead: "I contribute to web service development in education while pursuing machine learning research at university.", profileLabel: "Profile summary", facts: [{ label: "Work", value: "Web service development in education" }, { label: "Research", value: "Image analysis and machine learning" }, { label: "Profession", value: "Software Engineer" }, { label: "Study", value: "Computer Science Student" }], experienceLabel: "Experience", emailLabel: "Email" },
     experience: {
-      kicker: "01", title: "Web Service Development & Improvement", company: "NITI Technology", role: "Software Engineer", period: "Ongoing", service: "Brest AI Academy", serviceDescription: "I contribute to the development and improvement of an AI learning web app for tutoring schools.", outcome: "The service is in production for around 400 ninth-grade students across all 14 Brest Group locations.",
+      kicker: "01", title: "Web Service Development & Improvement", company: "NITI Technology", role: "Software Engineer", period: "July 2025–Present", service: "Brest AI Academy", serviceDescription: "I contribute to the development and improvement of an AI learning web app for tutoring schools.", outcome: "The service is in production for around 400 ninth-grade students across all 14 Brest Group locations.",
       contribution: ["Frontend-focused development and improvement", "Implementation and maintenance of selected backend features", "Infrastructure updates and maintenance", "Bug investigation, fixes, and continuous improvement"],
       links: experienceLinksEn,
     },
@@ -119,13 +119,13 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       { title: "Gabaithon Spring 2025", category: "Hackathon / Team Development", description: "A hackathon project where a five-person team developed a web application.", facts: ["February 2025", "Five-person team", "Rapid development"], contribution: "I participated in the project as a team member, from planning through implementation and presentation.", technologies: ["Web Application", "Team Development"], result: "Special Prize", links: [{ label: "GitHub", href: "https://github.com/sgupge2545/gabaithon202502saga2" }, { label: "Event Overview", href: "https://note.com/kimura_it/n/nd8185c1ccd2d" }] },
     ] },
     skills: { kicker: "04", title: "Skills", legendLabel: "Experience", groups: [
-      { title: "FE", items: [{ name: "TypeScript", level: "Professional", detail: "1+ year in React development and API integration." }, { name: "React", level: "Professional", detail: "Production feature development and improvement." }, { name: "Vite / Tailwind CSS", level: "Professional", detail: "1+ year in tooling and UI implementation." }, { name: "Next.js / Vue.js", level: "Project", detail: "Personal and team projects." }] },
-      { title: "BE", items: [{ name: "Node.js / Hono", level: "Professional", detail: "API development and external integrations." }, { name: "REST API", level: "Professional", detail: "6+ months of design and implementation." }, { name: "PostgreSQL / Drizzle", level: "Professional", detail: "Production and personal project data." }, { name: "Python / SQL", level: "Academic", detail: "Research, data processing, and coursework." }] },
-      { title: "AI", items: [{ name: "Prompt Engineering", level: "Professional", detail: "1+ year designing task-specific responses." }, { name: "LLM Application", level: "Professional", detail: "OpenAI and Gemini API features." }, { name: "RAG / Embedding", level: "Professional", detail: "Retrieval combined with generation." }, { name: "Multimodal AI", level: "Professional", detail: "AI features that process images." }] },
-      { title: "Other", items: [{ name: "AWS", level: "Professional", detail: "S3, Lambda, RDS, CloudWatch, and more." }, { name: "Git / GitHub", level: "Professional", detail: "Branch- and PR-based teamwork." }, { name: "Vitest / Playwright", level: "Professional", detail: "Automated quality checks." }, { name: "Docker / CI", level: "Project", detail: "Environment setup and integration." }] },
+      { title: "FE", items: [{ name: "TypeScript", level: "Professional", detail: "1+ year in React development and API integration." }, { name: "React", level: "Professional", detail: "Production feature development and improvement." }, { name: "Vite / Tailwind CSS", level: "Professional", detail: "1+ year in tooling and UI implementation." }] },
+      { title: "BE", items: [{ name: "REST API", level: "Professional", detail: "6+ months of design and implementation." }, { name: "PostgreSQL / Drizzle", level: "Professional", detail: "Production and personal project data." }, { name: "Python / SQL", level: "Academic", detail: "Research, data processing, and coursework." }] },
+      { title: "AI", items: [{ name: "Prompt Engineering", level: "Professional", detail: "1+ year designing task-specific responses." }, { name: "LLM Application", level: "Professional", detail: "OpenAI and Gemini API features." }, { name: "RAG / Embedding", level: "Professional", detail: "Retrieval combined with generation." }] },
+      { title: "Other", items: [{ name: "AWS", level: "Professional", detail: "S3, Lambda, RDS, CloudWatch, and more." }, { name: "Git / GitHub", level: "Professional", detail: "Branch- and PR-based teamwork." }, { name: "Docker / CI", level: "Project", detail: "Environment setup and integration." }] },
     ], engineeringTitle: "Engineering Experience", engineering: ["REST API Design", "External API Integration", "LLM Integration", "Testing & Debugging", "Agile / Scrum", "Production Maintenance"] },
     qualifications: { kicker: "05", title: "Qualifications & Learning", achieved: "Qualifications", learning: "Currently Learning", items: [{ title: "JDLA Deep Learning for GENERAL", detail: "Japan Deep Learning Association", type: "achieved" }, { title: "TOEIC L&R 760", detail: "Also used for technical information", type: "achieved" }, { title: "Applied Information Technology Engineer", detail: "Studying structured CS and IT knowledge", type: "learning" }, { title: "AtCoder Beginner Contest", detail: "Algorithms and data structures", type: "learning" }] },
-    leadership: { kicker: "06", title: "Leadership & Teaching", items: [{ title: "Photography Club President", meta: "Around 100 members", description: "Led event planning, operations, member coordination, and communication with partner companies.", link: { label: "View club activities on Instagram", href: "https://www.instagram.com/sagauni_photo/" } }, { title: "Teaching Assistant", meta: "University", description: "Support exercises and student questions, adapting explanations to each learner." }] },
+    leadership: { kicker: "06", title: "Leadership & Teaching", items: [{ title: "Photography Club President", meta: "Around 100 members", description: "Led event planning, operations, member coordination, and communication with partner companies.", link: { label: "View club activities on Instagram", href: "https://www.instagram.com/sagauni_photo/" } }, { title: "Teaching Assistant", meta: "University", description: "Support exercises and student questions, including work on a test-support app and UI development with Swift." }] },
     contact: { kicker: "07", title: "Contact", githubLabel: "GitHub", githubHandle: "@Mackey4869", emailLabel: "Email", email: "tomytech626@gmail.com" },
     footer: { updated: "Last updated", copyright: "Mackey Tomy. All rights reserved." },
   },
