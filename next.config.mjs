@@ -1,14 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
-  },
+  allowedDevOrigins: ["192.168.10.163"],
+  devIndicators: false,
+  poweredByHeader: false,
 }
 
 export default nextConfig

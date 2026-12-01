@@ -1,17 +1,29 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Cormorant_Garamond, Noto_Serif_JP } from "next/font/google"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"] })
+const displayFont = Noto_Serif_JP({
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["600", "700"],
+})
+
+const storyFont = Cormorant_Garamond({
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-story",
+  weight: ["600", "700"],
+})
 
 export const metadata: Metadata = {
-  title: "portfolio | tomy_tech",
-  description: "tomy_techのポートフォリオサイト",
-  generator: 'v0.dev',
-  icons: {//ファビコン
-    icon: '\images\icon.png',
-  }
+  title: "Mackey Tomy | Software Engineer",
+  description: "AI・Webプロダクトの実務開発とコンピュータサイエンス研究に取り組む、ソフトウェアエンジニア兼情報系学生のポートフォリオ。",
+  keywords: ["Software Engineer", "AI", "LLM", "Web Development", "TypeScript", "React"],
+  authors: [{ name: "Mackey Tomy" }],
+  icons: { icon: "/images/icon.png" },
+  openGraph: { type: "website", locale: "ja_JP", alternateLocale: "en_US", title: "Mackey Tomy | Software Engineer", description: "Software Engineering / Computer Science" },
 }
 
 export default function RootLayout({
@@ -20,8 +32,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ja" className="scroll-smooth">
-      <body className={inter.className}>{children}</body>
+    <html lang="ja" className={`scroll-smooth ${displayFont.variable} ${storyFont.variable}`}>
+      <body>{children}</body>
     </html>
   )
 }

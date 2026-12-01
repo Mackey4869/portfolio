@@ -1,129 +1,40 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import type React from "react"
-import { Code2, FileJson, Braces, Cpu, Coffee, Terminal, GitBranch, Container } from "lucide-react"
-import { useIntersectionObserver } from "@/lib/use-intersection-observer"
+import { useState } from "react"
+import { Building2, ChevronDown, Code2, GraduationCap } from "lucide-react"
+import { SectionHeading } from "@/components/section-heading"
+import type { PortfolioContent, SkillItem } from "@/data/portfolio"
 
-interface Skill {
-  name: string
-  level: number // 0-100
-  icon: React.ReactNode
-}
+const skillLevels: SkillItem["level"][] = ["Project", "Professional", "Academic"]
+const skillLevelIcons = {
+  Project: Code2,
+  Professional: Building2,
+  Academic: GraduationCap,
+} satisfies Record<SkillItem["level"], typeof Code2>
 
-const skills: Skill[] = [
-  {
-    name: "HTML",
-    level: 80,
-    icon: <Code2 className="h-6 w-6" />,
-  },
-  {
-    name: "CSS",
-    level: 75,
-    icon: <FileJson className="h-6 w-6" />,
-  },
-  {
-    name: "JavaScript",
-    level: 40,
-    icon: <Braces className="h-6 w-6" />,
-  },
-  {
-    name: "C++",
-    level: 75,
-    icon: <Cpu className="h-6 w-6" />,
-  },
-  {
-    name: "Java",
-    level: 45,
-    icon: <Coffee className="h-6 w-6" />,
-  },
-  {
-    name: "Python",
-    level: 85,
-    icon: <Terminal className="h-6 w-6" />,
-  },
-  {
-    name: "Git",
-    level: 80,
-    icon: <GitBranch className="h-6 w-6" />,
-  },
-  {
-    name: "Docker",
-    level: 50,
-    icon: <Container className="h-6 w-6" />,
-  },
-]
-
-export default function SkillsSection() {
-  // Intersection Observerを使用してセクションが表示されたときにアニメーションを開始
-  const { ref, isIntersecting } = useIntersectionObserver({
-    threshold: 0.2, // 20%表示されたらトリガー
-    rootMargin: "-100px 0px", // 上部から100px入ってからトリガー
-  })
-
-  // アニメーション状態を管理
-  const [skillLevels, setSkillLevels] = useState<number[]>(Array(skills.length).fill(0))
-
-  // セクションが表示されたときにスキルバーをアニメーションさせる
-  useEffect(() => {
-    if (isIntersecting) {
-      const timers = skills.map((skill, index) => {
-        return setTimeout(
-          () => {
-            setSkillLevels((prev) => {
-              const newLevels = [...prev]
-              newLevels[index] = skill.level
-              return newLevels
-            })
-          },
-          500 + index * 100,
-        ) // 初期遅延を500msに増やし、各スキルバーを100ms遅れて開始
-      })
-
-      return () => timers.forEach((timer) => clearTimeout(timer))
-    }
-  }, [isIntersecting])
-
+export function SkillsSection({ content }: { content: PortfolioContent }) {
+  const [openSkill, setOpenSkill] = useState<string | null>(null)
+  const skills = content.skills
   return (
-    <section id="skills" className="section-padding bg-gray-50">
-      <div ref={ref} className="container mx-auto px-4">
-        <h2 className="section-title">スキル</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {skills.map((skill, index) => (
-            <div
-              key={skill.name}
-              className="bg-white p-6 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md"
-            >
-              <div className="flex items-center mb-3">
-                <div className="mr-3 text-primary">
-                  {/* アイコンの回転アニメーション */}
-                  <div
-                    className={`transition-transform duration-500 ${isIntersecting ? "rotate-0" : "rotate-180"}`}
-                    style={{ transitionDelay: `${index * 50}ms` }}
-                  >
-                    {skill.icon}
-                  </div>
-                </div>
-                <h3 className="text-lg font-semibold">{skill.name}</h3>
-              </div>
-
-              <div className="skill-bar">
-                <div
-                  className="skill-progress transition-all duration-1000 ease-out"
-                  style={{ width: `${skillLevels[index]}%` }}
-                />
-              </div>
-
-              <div className="mt-2 text-sm text-gray-600 flex justify-between">
-                <span>初級</span>
-                <span>中級</span>
-                <span>上級</span>
-              </div>
-            </div>
-          ))}
-        </div>
+    <section id="skills" className="content-section observed-section">
+      <SectionHeading kicker={skills.kicker} title={skills.title} />
+      <div className="skill-legend" aria-label={skills.legendLabel}>
+        <p>{skills.legendLabel}</p>
+        <div>{skillLevels.map((level) => { const Icon = skillLevelIcons[level]; return (
+          <span key={level} className={`skill-level skill-level-${level.toLowerCase()}`}><Icon aria-hidden="true" />{content.skillLevelLabels[level]}</span>
+        ) })}</div>
       </div>
+      <div className="skill-groups">{skills.groups.map((group) => (
+        <article className="skill-group" key={group.title}>
+          <header><h3>{group.title}</h3></header>
+          <div className="skill-items">{group.items.map((skill) => { const key = `${group.title}-${skill.name}`; const isOpen = openSkill === key; const LevelIcon = skillLevelIcons[skill.level]; const levelLabel = content.skillLevelLabels[skill.level]; return (
+            <button key={skill.name} type="button" className={isOpen ? "skill-item is-open" : "skill-item"} onClick={() => setOpenSkill(isOpen ? null : key)} aria-expanded={isOpen}>
+              <span className="skill-main"><strong>{skill.name}</strong><span className={`skill-level-marker skill-level-${skill.level.toLowerCase()}`} aria-label={levelLabel}><LevelIcon aria-hidden="true" /><span className="skill-level-tooltip">{levelLabel}</span></span></span><span className="skill-detail">{skill.detail}</span><ChevronDown aria-hidden="true" />
+            </button>
+          ) })}</div>
+        </article>
+      ))}</div>
+      <div className="engineering-experience"><h3>{skills.engineeringTitle}</h3><div>{skills.engineering.map((item) => <span key={item}>{item}</span>)}</div></div>
     </section>
   )
 }
