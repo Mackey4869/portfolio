@@ -9,7 +9,15 @@ export function ResearchSection({ content }: { content: PortfolioContent }) {
       <SectionHeading kicker={research.kicker} title={research.title} />
       <div className="research-layout">
         <div className="research-visual" aria-hidden="true"><ScanFace /><span>{research.status}</span></div>
-        <div className="research-copy"><p className="large-copy">{research.description}</p><div className="research-notes"><p>{research.background}</p><p>{research.approach}</p></div><div className="tag-list">{research.fields.map((field) => <span key={field}>{field}</span>)}</div><div className="research-activities"><h3>{research.activitiesTitle}</h3><ul>{research.activities.map((activity) => <li key={activity}>{activity}</li>)}</ul></div><p className="quiet-note">{research.note}</p></div>
+        <div className="research-copy">
+          <p className="large-copy">{research.summary}</p>
+          <div className="research-scope-grid">{research.scopes.map((scope) => (
+            <section key={scope.title}>
+              <h3>{scope.title}</h3>
+              <ul>{scope.items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </section>
+          ))}</div>
+        </div>
       </div>
     </section>
   )

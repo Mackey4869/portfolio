@@ -19,11 +19,11 @@ const storyFont = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: "Mackey Tomy | Software Engineer",
-  description: "AI・Webプロダクトの実務開発とコンピュータサイエンス研究に取り組む学生エンジニアのポートフォリオ。",
+  description: "AI・Webプロダクトの実務開発とコンピュータサイエンス研究に取り組む、ソフトウェアエンジニア兼情報系学生のポートフォリオ。",
   keywords: ["Software Engineer", "AI", "LLM", "Web Development", "TypeScript", "React"],
   authors: [{ name: "Mackey Tomy" }],
   icons: { icon: "/images/icon.png" },
-  openGraph: { type: "website", locale: "ja_JP", alternateLocale: "en_US", title: "Mackey Tomy | Software Engineer", description: "Production AI / Web Development & Computer Science Research" },
+  openGraph: { type: "website", locale: "ja_JP", alternateLocale: "en_US", title: "Mackey Tomy | Software Engineer", description: "Software Engineering / Computer Science" },
 }
 
 export default function RootLayout({

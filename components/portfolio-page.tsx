@@ -10,7 +10,6 @@ import { ResearchSection } from "@/components/sections/research-section"
 import { ProjectsSection } from "@/components/sections/projects-section"
 import { SkillsSection } from "@/components/sections/skills-section"
 import { LeadershipSection, QualificationsSection } from "@/components/sections/profile-sections"
-import { PhotographySection } from "@/components/sections/photography-section"
 import { ContactSection } from "@/components/sections/contact-section"
 
 export function PortfolioPage() {
@@ -31,5 +30,5 @@ export function PortfolioPage() {
     sections.forEach((section) => observer.observe(section)); return () => observer.disconnect()
   }, [])
 
-  return <><a className="skip-link" href="#main-content">{content.labels.skip}</a><SiteHeader locale={locale} onLocaleChange={setLocale} navigation={content.navigation} labels={content.labels} /><main id="main-content"><HeroSection content={content} /><div className="page-shell"><div className="page-content"><ExperienceSection content={content} /><ResearchSection content={content} /><ProjectsSection content={content} /><SkillsSection content={content} /><QualificationsSection content={content} /><LeadershipSection content={content} /><PhotographySection content={content} /><ContactSection content={content} /></div><StickyToc navigation={content.navigation} activeSection={activeSection} label={content.labels.contents} /></div></main><footer className="site-footer"><a href="#about" className="wordmark">Mackey Tomy<span>.</span></a><p>{content.footer.updated}: {content.meta.updated}</p><p>© 2026 {content.footer.copyright}</p></footer></>
+  return <><a className="skip-link" href="#main-content">{content.labels.skip}</a><SiteHeader locale={locale} onLocaleChange={setLocale} navigation={content.navigation} labels={content.labels} /><main id="main-content"><HeroSection content={content} /><div className="page-shell"><div className="page-content"><ExperienceSection content={content} /><ResearchSection content={content} /><ProjectsSection content={content} /><SkillsSection content={content} /><QualificationsSection content={content} /><LeadershipSection content={content} /><ContactSection content={content} /></div><StickyToc navigation={content.navigation} activeSection={activeSection} label={content.labels.contents} /></div></main><footer className="site-footer"><a href="#about" className="wordmark">Mackey Tomy<span>.</span></a><p>{content.footer.updated}: {content.meta.updated}</p><p>© 2026 {content.footer.copyright}</p></footer></>
 }

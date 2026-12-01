@@ -10,7 +10,6 @@ export function HeroSection({ content }: { content: PortfolioContent }) {
           <h1>{content.hero.name}</h1>
           <p className="hero-role">{content.hero.role}</p>
           <p className="hero-lead">{content.hero.lead}</p>
-          <p className="hero-summary">{content.hero.summary}</p>
           <div className="hero-links">
             <a className="hero-action" href="#experience">{content.hero.experienceLabel}<ArrowDownRight aria-hidden="true" /></a>
             <a className="hero-action" href={githubUrl} target="_blank" rel="noreferrer"><Code2 aria-hidden="true" />GitHub</a>
