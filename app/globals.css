@@ -158,12 +158,14 @@ button { font: inherit; }
 .engineering-experience span { padding: .35rem .6rem; background: var(--white); font-size: .8rem; font-weight: 650; }
 
 .qualification-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-.qualification-grid > div { border-top: 2px solid var(--ink); }
+.qualification-grid > div { min-width: 0; border-top: 2px solid var(--ink); }
 .qualification-grid h3 { display: flex; align-items: center; gap: .5rem; margin: .8rem 0 1rem; font-size: 1rem; }
 .qualification-grid h3 svg { width: 1.1rem; color: var(--accent); }
 .qualification-grid article { padding: .75rem 0; border-top: 1px solid var(--line); }
 .qualification-grid article strong { font-size: 1rem; }
 .qualification-grid article p { margin: .2rem 0 0; color: var(--muted); font-size: .85rem; }
+.qualification-detail-split { display: flex; min-width: 0; flex-wrap: wrap; }
+.qualification-detail-part { flex: 0 0 auto; min-width: 0; max-width: 100%; }
 .leadership-list { border-top: 2px solid var(--ink); }
 .leadership-list article { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .leadership-icon { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
@@ -225,6 +227,7 @@ button { font: inherit; }
   .experience-topline { display: block; }
   .experience-meta { justify-content: flex-start; margin-top: 1.5rem; }
   .outcome-grid, .research-layout, .research-scope-grid, .skill-groups, .qualification-grid { grid-template-columns: 1fr; }
+  .qualification-detail-part { display: block; flex-basis: 100%; }
   .outcome-grid > div + div { margin-top: 1rem; }
   .research-visual { min-height: 12rem; }
   .research-scope-grid section { padding: 1rem 0; border-left: 0; border-top: 1px solid var(--line); }
